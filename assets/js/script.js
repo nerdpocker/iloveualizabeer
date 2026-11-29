@@ -33,11 +33,12 @@ jam.innerHTML = `${hour}:${minutes}`
 // ================================
 const pengirim = "Moreno"
 
-const pesan = `hi mortous petterson, happy 5th monthsary! i'm really happy that i get to spend these months with you. thank you for being here, for loving me, and for making even the little things feel special. i know we're not always going to have good days, but i hope we can always figure things out together and never get tired of choosing each other.
+const pesan = `happy first mensiversary, love! can't believe it's been a whole month already. i'm really happy that i get to do life with you, even in the smallest ways. thank you for being around, for making me smile out of nowhere, and for turning random little moments into something i look forward to. having you in my days is honestly one of my favorite things.
 
-masih banyak hal yanh bakal kita jalanin bareng, dede masih mau bikin lebih banyak kenangan, happy sedih bareng sama kamu, ngobrol sampai larut, dengerin cerita kamu, di temenin terus di semua kegiatan dan juga ngelakuin banyak hal kecil lainnya sama kamu. dede gaa tau ke depannya akan seperti apa, tapi satu hal yang dede tau, i still want you to be part of every story and everything that comes my way. 
+i know one month isn't that long, but it's a start i'm genuinely grateful for. i still have so many things i wanna share with you, so many places to go, stories to tell, and random moments to make together. i wanna be there when things are going well and when they aren't, celebrate your little wins, listen whenever you need someone, and remind you that you're never alone in this.
 
-i love you so much! happy 5 months to us <3`
+i'll always try to make you feel loved and appreciated. i'm so happy it's you. love you always <3
+`
 
 if (pengirim) {
   nama.innerHTML = pengirim
