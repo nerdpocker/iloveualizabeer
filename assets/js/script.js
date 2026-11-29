@@ -28,15 +28,16 @@ const year = date.getFullYear()
 hari.innerHTML = `${dayID()}, ${tgl} ${monthID()} ${year}`
 jam.innerHTML = `${hour}:${minutes}`
 
-
 // ================================
 // ISI PESAN
 // ================================
+const pengirim = "Moreno"
 
-const pengirim = "Bucin Stuff"
+const pesan = `hi mortous petterson, happy 5th monthsary! i'm really happy that i get to spend these months with you. thank you for being here, for loving me, and for making even the little things feel special. i know we're not always going to have good days, but i hope we can always figure things out together and never get tired of choosing each other.
 
-const pesan = `Happy mensive, my love. Another month of us, another month of loving you, choosing you, and making little memories together. Thank you for being by my side, for all the laughs, the random moments, and even the little things that make having you in my life so special. I’m so grateful for you, and I hope we get to celebrate many, many more months together. I love you more than words can ever explain, and I’ll keep choosing you, today and always. 🫶🏻`
+masih banyak hal yanh bakal kita jalanin bareng, dede masih mau bikin lebih banyak kenangan, happy sedih bareng sama kamu, ngobrol sampai larut, dengerin cerita kamu, di temenin terus di semua kegiatan dan juga ngelakuin banyak hal kecil lainnya sama kamu. dede gaa tau ke depannya akan seperti apa, tapi satu hal yang dede tau, i still want you to be part of every story and everything that comes my way. 
 
+i love you so much! happy 5 months to us <3`
 
 if (pengirim) {
   nama.innerHTML = pengirim
@@ -46,134 +47,53 @@ if (pengirim) {
   nama1.innerHTML = "Nama Kamu"
 }
 
-
 // ================================
 // TOMBOL MULAI
 // ================================
-
 btnPlay.addEventListener('click', () => {
-
   audio.play()
-
   messege1.style.display = "block"
   messege1.style.transform = "translateX(0)"
-
   btnPlay.style.display = "none"
   hilang1.style.display = "block"
-
 })
-
 
 // ================================
 // TOMBOL LANJUT
 // ================================
-
 hilang1.addEventListener('click', () => {
-
   messege1.style.display = "none"
-
   messege2.style.transform = "translateX(0)"
-
   hilang1.style.display = "none"
-  hilang2.style.display = "block"
+  hilang2.style.display = "none"
 
+  let i = 0
+  const speed = 50
 
-  Swal.fire({
-    imageUrl: "/assets/img/stiker_mylove.gif",
-    imageHeight: 120,
+  const txt = `Halo, ali sayang. ${pesan}`
 
-    title: 'Tulis nama kamu di sini sayangg',
+  messege2P.innerHTML = ""
 
-    html: `
-      <input 
-        type="text" 
-        id="login" 
-        class="swal2-input" 
-        placeholder="Nama Kamu"
-      >
-    `,
+  const typeWriter = () => {
+    if (i < txt.length) {
+      messege2P.innerHTML += txt.charAt(i)
+      i++
 
-    confirmButtonText: 'Kirim',
-    focusConfirm: false,
+      messege2.classList.remove('kelip')
 
-    preConfirm: () => {
-
-      const login = Swal
-        .getPopup()
-        .querySelector('#login')
-        .value
-
-      if (!login) {
-        Swal.showValidationMessage(
-          `Masukin nama kamu sayanggg :(`
-        )
-      }
-
-      return {
-        login
-      }
+      setTimeout(typeWriter, speed)
+    } else {
+      messege2.classList.add('kelip')
+      body.classList.replace('background1', 'background2')
+      body.classList.add('muncul')
+      hilang2.style.display = "block"
     }
+  }
 
-  }).then((result) => {
-
-    // Pastikan user benar-benar memasukkan nama
-    if (!result.value || !result.value.login) {
-      return
-    }
-
-    let i = 0
-    const speed = 50
-
-    // ================================
-    // PESAN YANG AKAN DIKETIK
-    // ================================
-
-    const txt = `Halo, ${result.value.login} sayang. ${pesan}`
-
-
-    // ================================
-    // TYPEWRITER
-    // ================================
-
-    const typeWriter = () => {
-
-      if (i < txt.length) {
-
-        messege2P.innerHTML += txt.charAt(i)
-
-        i++
-
-        messege2.classList.remove('kelip')
-
-        hilang2.style.display = "none"
-
-        setTimeout(typeWriter, speed)
-
-      } else {
-
-        messege2.classList.add('kelip')
-
-        body.classList.replace(
-          'background1',
-          'background2'
-        )
-
-        body.classList.add('muncul')
-
-        hilang2.style.display = "block"
-      }
-    }
-
-    typeWriter()
-
-  })
+  typeWriter()
 })
-
 
 // ================================
 // TOMBOL AKHIR
 // ================================
-
-hilang2.addEventListener('click', () => {
-
-})
+hilang2.addEventListener('click', () => {})
